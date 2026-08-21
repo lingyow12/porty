@@ -1,1 +1,160 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Charcoal / ink neutrals */
+  --color-ink-50: #edf1f6;
+  --color-ink-100: #dde4ec;
+  --color-ink-200: #c2ccd9;
+  --color-ink-300: #97a5b6;
+  --color-ink-400: #64748b;
+  --color-ink-500: #465364;
+  --color-ink-600: #2c3846;
+  --color-ink-700: #1c2531;
+  --color-ink-800: #131a24;
+  --color-ink-850: #10161f;
+  --color-ink-900: #0c1118;
+  --color-ink-950: #07090d;
+
+  /* WordPress-leaning blue */
+  --color-wp-300: #8ac4f5;
+  --color-wp-400: #57a9ec;
+  --color-wp-500: #318bd8;
+  --color-wp-600: #226cab;
+  --color-wp-700: #1b5383;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-drift: drift 9s ease-in-out infinite alternate;
+  --animate-dash: dashmove 1.1s linear infinite;
+  --animate-pulse-dot: pulsedot 2.2s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(-2%, -1%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(3%, 2%, 0) scale(1.08);
+    }
+  }
+  @keyframes dashmove {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+  @keyframes pulsedot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+    }
+    55% {
+      box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html.light {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink-50 font-body text-ink-800 antialiased dark:bg-ink-950 dark:text-ink-100;
+}
+
+::selection {
+  @apply bg-emerald-400/30 text-inherit;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-emerald-400/70;
+}
+
+@layer components {
+  .bg-grid {
+    background-image: linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .light .bg-grid {
+    background-image: linear-gradient(to right, rgb(15 20 26 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 20 26 / 0.06) 1px, transparent 1px);
+  }
+
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  .spotlight-card {
+    position: relative;
+  }
+  .spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      440px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(52 211 153 / 0.09),
+      transparent 65%
+    );
+  }
+  .light .spotlight-card::after {
+    background: radial-gradient(
+      440px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(16 185 129 / 0.08),
+      transparent 65%
+    );
+  }
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Pause decorative motion for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-blink,
+  .animate-drift,
+  .animate-dash,
+  .animate-pulse-dot {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
