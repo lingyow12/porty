@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1376 >>
+stream
+BT /F1 18 Tf 56 780 Td (DANIEL REYES) Tj ET
+BT /F1 11 Tf 56 758 Td (Full-Stack Web Developer) Tj ET
+BT /F1 9 Tf 56 738 Td (Next.js | Laravel | Spring Boot | WordPress | TypeScript | React) Tj ET
+BT /F1 9 Tf 56 722 Td (hello@danielreyes.dev | github.com/danielreyes-dev | linkedin.com/in/daniel-reyes-dev) Tj ET
+BT /F1 11 Tf 56 690 Td (SELECTED PROJECTS) Tj ET
+BT /F1 9 Tf 56 672 Td (- Online Banking System: Spring Boot, JavaFX, MySQL, JDBC) Tj ET
+BT /F1 9 Tf 56 656 Td (- Project Management Platform: Laravel, React, Inertia.js, MySQL) Tj ET
+BT /F1 9 Tf 56 640 Td (- Student Management System: Spring Boot, Thymeleaf, MySQL) Tj ET
+BT /F1 9 Tf 56 624 Td (- Headless WordPress Sites: WordPress, WPGraphQL, Next.js, TypeScript) Tj ET
+BT /F1 11 Tf 56 592 Td (SKILLS) Tj ET
+BT /F1 9 Tf 56 574 Td (Frontend: Next.js, React, TypeScript, Inertia.js, Tailwind CSS, Vite) Tj ET
+BT /F1 9 Tf 56 558 Td (Backend: Laravel, PHP, Spring Boot, Java, Node.js, REST APIs, Auth systems) Tj ET
+BT /F1 9 Tf 56 542 Td (CMS: WordPress, REST API, WPGraphQL, custom themes, custom post types, headless) Tj ET
+BT /F1 9 Tf 56 526 Td (Databases: MySQL, PostgreSQL, SQLite - data modeling and query optimization) Tj ET
+BT /F1 9 Tf 56 510 Td (Tools: Git, GitHub, Docker, Vercel, VS Code, Valet, CI/CD) Tj ET
+BT /F1 9 Tf 56 478 Td (References, detailed history and case studies available on request.) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000232 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+0
+%%EOF
